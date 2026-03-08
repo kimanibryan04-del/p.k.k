@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Dad</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" href="favicon.png">
+
+    <style>
+        :root {
+            --deep-red: #d90429;
+            --bright-red: #ef233c;
+            --soft-white: #edf2f4;
+            --text-dark: #2b2d42;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            color: var(--text-dark);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* --- MODERN BRIGHT RED MESH BACKGROUND --- */
+        .bg-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            /* Creates a bright, dynamic red look */
+            background-color: #ffffff;
+            background-image:
+                radial-gradient(at 0% 0%, hsla(351,80%,50%,0.15) 0, transparent 50%),
+                radial-gradient(at 50% 0%, hsla(351,95%,45%,0.2) 0, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(351,80%,50%,0.15) 0, transparent 50%),
+                radial-gradient(at 50% 100%, hsla(351,90%,60%,0.1) 0, transparent 50%);
+        }
+
+        /* Moving Red Accents */
+        .red-glow {
+            position: absolute;
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(239, 35, 60, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            animation: pulse 10s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: translate(-10%, -10%) scale(1); }
+            to { transform: translate(10%, 10%) scale(1.1); }
+        }
+
+        /* --- SPLASH SCREEN --- */
+        #splash-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #ffffff;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 1s ease;
+        }
+
+        /* --- SPARKLES (Now Red) --- */
+        .sparkle {
+            position: absolute;
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background-color: var(--bright-red);
+            pointer-events: none;
+            animation: sparkle-fade 0.8s linear forwards;
+            z-index: 9999;
+        }
+        @keyframes sparkle-fade {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        /* --- NAVIGATION --- */
+        .page {
+            display: none; height: 100vh; width: 100vw;
+            flex-direction: column; align-items: center; justify-content: center;
+            padding: 20px; text-align: center;
+            position: absolute; top: 0; left: 0;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .active { display: flex !important; }
+        .p-enter { transform: translateX(100vw); }
+        .p-exit { transform: translateX(-100vw); }
+
+        /* --- CONTENT STYLES --- */
+        .personal-photo {
+            width: 220px; height: 220px;
+            border-radius: 50%; object-fit: cover;
+            border: 6px solid var(--bright-red);
+            box-shadow: 0 10px 30px rgba(217, 4, 41, 0.2);
+            margin-bottom: 20px;
+            background: #fff;
+        }
+
+        .headline {
+            font-size: clamp(1.2rem, 3.5vw, 2.5rem);
+            font-weight: 900;
+            line-height: 1.2;
+            max-width: 900px;
+            margin-bottom: 25px;
+            color: var(--text-dark);
+        }
+        .bday-prefix {
+            color: var(--deep-red);
+            display: block;
+            letter-spacing: 3px;
+            font-style: normal;
+        }
+        .aka { font-size: 0.5em; color: #888; font-weight: 400; font-style: normal !important; margin: 0 5px; }
+
+        .car-main-img {
+            width: 100%; max-width: 600px;
+            border-radius: 20px; border: 4px solid #fff;
+            box-shadow: 0 15px 40px rgba(217, 4, 41, 0.15);
+            margin-bottom: 25px;
+        }
+
+        .btn-custom {
+            background: var(--deep-red); color: white; border: none;
+            padding: 15px 50px; font-weight: 700; text-transform: uppercase;
+            border-radius: 50px; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(217, 4, 41, 0.3);
+            text-decoration: none;
+        }
+        .btn-custom:hover {
+            background: var(--bright-red);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(239, 35, 60, 0.4);
+            color: white;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(217, 4, 41, 0.1);
+            border-radius: 30px; padding: 40px; max-width: 800px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+        }
+
+        .gift-label { color: var(--deep-red); font-weight: 900; font-style: italic; font-size: 2rem; }
+        .comparison-box { background: #fff; padding: 25px; border-radius: 20px; border: 1px solid #eee; }
+        .cx3-highlight { border: 4px solid var(--bright-red); transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+    <div class="bg-container">
+        <div class="red-glow" style="top: -10%; left: -10%;"></div>
+        <div class="red-glow" style="bottom: -10%; right: -10%; animation-delay: -5s;"></div>
+    </div>
+
+    <div id="splash-screen">
+        <h2 class="mb-4 fw-bold" style="color: var(--deep-red); letter-spacing: 1px;">SURPRISE LOADING...</h2>
+        <button class="btn-custom" onclick="startExperience()">Open Gift</button>
+    </div>
+
+    <!-- PAGE 1 -->
+    <section id="p1" class="page active">
+        <img src="dad_photo.jpg" class="personal-photo" onerror="this.src='https://via.placeholder.com/220/ef233c/ffffff?text=DAD'">
+
+        <h1 class="headline text-uppercase">
+            <span class="bday-prefix">HAPPY BIRTHDAY DAD</span>
+            <i style="color:var(--deep-red)">Kim</i> <span class="aka">aka</span> <i style="color:var(--deep-red)">Gathinji</i> <span class="aka">aka</span> <i style="color:var(--deep-red)">Kim Kadogo</i> 😂
+        </h1>
+
+        <img src="noisemaker.png" class="car-main-img" onerror="this.src='https://via.placeholder.com/600x350/ef233c/ffffff?text=PRADO+J150'">
+
+        <button class="btn-custom" onclick="showPage('p2')">Read More</button>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section id="p2" class="page p-enter">
+        <div class="glass-panel">
+            <h2 class="fw-bold mb-4" style="color:var(--deep-red);"><i>A Message For You</i></h2>
+            <div style="font-size: 1.1rem; line-height: 1.7; color: #333;">
+                <p>To the man who taught me everything I know—Happy Birthday, Dad! 🎂🎈 I thank God every day for the gift of having you in my life. More than just a guide, you are the heart of this family, and I hope you know how deeply you are loved and cherished. ❤️✨</p>
+                <p>You’ve worked so hard to give us the best, and today we celebrate the incredible blessing you are. 🙌🏾 May the Almighty continue to wrap you in His grace, granting you strength, favor, and smooth roads ahead. 🛣️🙏🏾 I am constantly inspired by your faith, your drive, and the unconditional love you show us every day. 🌟</p>
+                <p>Cheers to many more years of joy, health, and God's abundant blessings! 🥂🎊 Love you always!</p>
+                <P>School fees inafanya kazi 😂 </P>
+            </div>
+            <div class="text-end mt-4">
+                <p class="mb-0 opacity-75">Yours loving,</p>
+                <p style="font-family: 'Brush Script MT', cursive; font-size: 2.8rem; color: var(--deep-red); margin:0;">B.K.K</p>
+                <p class="fw-bold fs-5"><em>FROM: Yobra</em></p>
+            </div>
+        </div>
+        <button class="btn-custom" onclick="showPage('p3')">See the Gift</button>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section id="p3" class="page p-enter">
+        <div class="container">
+            <h2 class="mb-5" style="color: var(--text-dark);"><i>Enjoy your birthday gift</i></h2>
+
+            <div class="row g-4 align-items-center justify-content-center">
+                <div class="col-md-5">
+                    <div class="comparison-box">
+                        <img src="demiof.png" class="img-fluid rounded-4 mb-3" onerror="this.src='https://via.placeholder.com/400x250/eee/333?text=MAZDA+2'">
+                         <img src="demiob.png" class="img-fluid rounded-4 mb-3" onerror="this.src='https://via.placeholder.com/400x250/eee/333?text=MAZDA+2'">
+                        <h4 class="fw-bold opacity-75">Mazda 2 Demio</h4>
+                    </div>
+                </div>
+                <div class="col-md-1"><h2 class="opacity-25" style="color: var(--deep-red);">VS</h2></div>
+                <div class="col-md-5">
+                    <div class="comparison-box cx3-highlight shadow">
+                        <div class="gift-label">FOR YOU</div>
+                        <img src="cx3f.png" class="img-fluid rounded-4 mb-3" onerror="this.src='https://via.placeholder.com/450x280/eee/333?text=MAZDA+CX-3'">
+                        <img src="cx3.png" class="img-fluid rounded-4 mb-3" onerror="this.src='https://via.placeholder.com/450x280/eee/333?text=MAZDA+CX-3'">
+                        <h3 class="fw-bold" style="color: var(--deep-red);">Mazda CX3</h3>
+                        <p class="small text-uppercase fw-bold text-danger">The Legend's New Ride</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <audio id="music" loop><source src="song.mp3" type="audio/mpeg"></audio>
+    <audio id="tada"><source src="tada.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        const song = document.getElementById('music');
+        const tada = document.getElementById('tada');
+
+        document.addEventListener('mousemove', function(e) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = e.pageX + 'px';
+            sparkle.style.top = e.pageY + 'px';
+            document.body.appendChild(sparkle);
+            setTimeout(() => { sparkle.remove(); }, 800);
+        });
+
+        function startExperience() {
+            document.getElementById('splash-screen').style.opacity = '0';
+            setTimeout(() => { document.getElementById('splash-screen').style.display = 'none'; }, 1000);
+            song.volume = 1.0;
+            song.play();
+        }
+
+        function showPage(targetId) {
+            const current = document.querySelector('.page.active');
+            const target = document.getElementById(targetId);
+            if (current && target) {
+                current.classList.remove('active');
+                current.classList.add('p-exit');
+                target.classList.remove('p-enter');
+                target.classList.add('active');
+
+                if (targetId === 'p3') {
+                    song.volume = 0.2;
+                    tada.play();
+                    tada.onended = () => { song.volume = 1.0; };
+                }
+            }
+        }
+    </script>
+</body>
+</html>
